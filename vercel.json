@@ -1,0 +1,93 @@
+{
+  "installCommand": "npm install --omit=dev --no-audit --no-fund",
+  "redirects": [
+    {
+      "source": "/healthcalc",
+      "destination": "/healthcalc/",
+      "permanent": false
+    },
+    {
+      "source": "/portofolio",
+      "destination": "/portofolio/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/htmltomp4",
+      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/"
+    },
+    {
+      "source": "/htmltomp4/",
+      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/"
+    },
+    {
+      "source": "/htmltomp4/:path+",
+      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/:path+"
+    },
+    {
+      "source": "/audioplaybackspeed",
+      "destination": "https://thisisummam-audioplaybackspeedchanger.vercel.app/audioplaybackspeed/"
+    },
+    {
+      "source": "/audioplaybackspeed/",
+      "destination": "https://thisisummam-audioplaybackspeedchanger.vercel.app/audioplaybackspeed/"
+    },
+    {
+      "source": "/audioplaybackspeed/:path+",
+      "destination": "https://thisisummam-audioplaybackspeedchanger.vercel.app/audioplaybackspeed/:path+"
+    },
+    {
+      "source": "/convert2md",
+      "destination": "https://thisisummam-convert2md.vercel.app/convert2md/"
+    },
+    {
+      "source": "/convert2md/",
+      "destination": "https://thisisummam-convert2md.vercel.app/convert2md/"
+    },
+    {
+      "source": "/convert2md/:path+",
+      "destination": "https://thisisummam-convert2md.vercel.app/convert2md/:path+"
+    },
+    {
+      "source": "/jpg2avif-svg",
+      "destination": "https://thisisummam-jpg2avifsvg.vercel.app/jpg2avif-svg/"
+    },
+    {
+      "source": "/jpg2avif-svg/",
+      "destination": "https://thisisummam-jpg2avifsvg.vercel.app/jpg2avif-svg/"
+    },
+    {
+      "source": "/jpg2avif-svg/:path+",
+      "destination": "https://thisisummam-jpg2avifsvg.vercel.app/jpg2avif-svg/:path+"
+    },
+    {
+      "source": "/tahsinsekawan6",
+      "destination": "https://tahsinsekawan6.vercel.app/"
+    },
+    {
+      "source": "/tahsinsekawan6/",
+      "destination": "https://tahsinsekawan6.vercel.app/"
+    },
+    {
+      "source": "/tahsinsekawan6/:path+",
+      "destination": "https://tahsinsekawan6.vercel.app/:path+"
+    },
+    {
+      "source": "/healthcalc/",
+      "destination": "https://thisisummam-healthcalc.vercel.app/"
+    },
+    {
+      "source": "/healthcalc/:path+",
+      "destination": "https://thisisummam-healthcalc.vercel.app/:path+"
+    },
+    {
+      "source": "/portofolio/",
+      "destination": "https://thisisummam-portofolio.vercel.app/"
+    },
+    {
+      "source": "/portofolio/:path+",
+      "destination": "https://thisisummam-portofolio.vercel.app/:path+"
+    }
+  ]
+}
