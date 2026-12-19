@@ -185,26 +185,14 @@ export function TreasureCollection() {
   }, []);
 
  useEffect(() => {
-    const onGlobalButtonClick = (event: MouseEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const interactive = target.closest('button, .social-btn, [role="button"]');
-      if (!interactive) return;
-      if (
-        interactive.hasAttribute("disabled") ||
-        interactive.getAttribute("aria-disabled") === "true" ||
-        interactive.classList.contains("is-disabled")
-      ) {
-        return;
+    const keys = Object.keys(SOUND_FILES) as SoundKey[];
+    for (const key of keys) {
+      if (!audioRef.current[key]) {
+        const audio = new Audio(withBase(SOUND_FILES[key]));
+        audio.preload = "auto";
+        audioRef.current[key] = audio;
       }
-
-      playSound("select");
-    };
-
-    document.addEventListener("click", onGlobalButtonClick, true);
-    return () => document.removeEventListener("click", onGlobalButtonClick, true);
-  }, [playSound]);
+    }
 
     if (appearPlayedRef.current) return;
     appearPlayedRef.current = true;
@@ -227,55 +215,26 @@ export function TreasureCollection() {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    const onGlobalButtonClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
 
-    const loadWebsites = async () => {
-      try {
-        const response = await fetch(withBase("data/websites.json"), { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`Could not load websites.json (${response.status}).`);
-        }
-        const data: unknown = await response.json();
-        const parsed = parseWebsites(data);
-        if (cancelled) return;
-        setSites(parsed);
-        setSelected(0);
-        setError("");
-        setStatus(parsed.length === 0 ? "empty" : "ready");
-      } catch (err) {
-        if (cancelled) return;
-        setSites([]);
-        setError(err instanceof Error ? err.message : "Could not load websites.json.");
-        setStatus("error");
+      const interactive = target.closest('button, .social-btn, [role="button"]');
+      if (!interactive) return;
+      if (
+        interactive.hasAttribute("disabled") ||
+        interactive.getAttribute("aria-disabled") === "true" ||
+        interactive.classList.contains("is-disabled")
+      ) {
+        return;
       }
+
+      playSound("select");
     };
 
-    const loadSocials = async () => {
-      try {
-        const response = await fetch(withBase("data/social-links.json"), { cache: "no-store" });
-        if (!response.ok) {
-          if (!cancelled) setSocialNote("Social links are currently unavailable.");
-          return;
-        }
-        const data: unknown = await response.json();
-        if (!data || typeof data !== "object" || Array.isArray(data)) {
-          if (!cancelled) setSocialNote("Social links could not be read.");
-          return;
-        }
-        const record = data as Record<string, unknown>;
-        const mapped: SocialLink[] = SOCIAL_ORDER.map((item) => ({
-          ...item,
-          href: safeSocialHref(item.key, record[item.key]),
-        }));
-        if (!cancelled) {
-          setSocials(mapped);
-          setSocialNote("");
-        }
-      } catch {
-        if (!cancelled) setSocialNote("Social links are currently unavailable.");
-      }
-    };
-
+    document.addEventListener("click", onGlobalButtonClick, true);
+    return () => document.removeEventListener("click", onGlobalButtonClick, true);
+  }, [playSound]);
     void loadWebsites();
     void loadSocials();
 
