@@ -363,11 +363,13 @@ export function TreasureCollection() {
     setOffsets(end);
   }, [selected, sites.length]);
 
-  const go = useCallback(
-    (direction: number) => {
+const go = useCallback(
+    (direction: number, withSwipeSound = true) => {
       const count = countRef.current;
       if (count < 2) return;
-      playSound(direction < 0 ? "swipeLeft" : "swipeRight");
+      if (withSwipeSound) {
+        playSound(direction < 0 ? "swipeLeft" : "swipeRight");
+      }
       setSelected((current) => (current + direction + count) % count);
     },
     [playSound],
@@ -517,7 +519,7 @@ export function TreasureCollection() {
             type="button"
             className="nav-btn"
             aria-label="Previous website"
-            onClick={() => go(-1)}
+            onClick={() => go(-1, false)}
             disabled={sites.length < 2}
           >
             <Chevron direction="left" />
@@ -605,7 +607,7 @@ export function TreasureCollection() {
             type="button"
             className="nav-btn"
             aria-label="Next website"
-            onClick={() => go(1)}
+            onClick={() => go(1, false)}
             disabled={sites.length < 2}
           >
             <Chevron direction="right" />

@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "thisisummam — treasure collection",
+      "hasCanvas": false,
+      "bodyTextLen": 286,
+      "bodyTextHash": "d3a72e8641407e9d2bdca6183ce6d909990288d8398b979ec65062c0287d5143",
+      "bodyTextPrefix": "thisisummam treasure collection Use the left and right arrow key",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "thisisummam — treasure collection",
+      "hasCanvas": false,
+      "bodyTextLen": 464,
+      "bodyTextHash": "546642ff2b4d4fc9ed9345a13b63ad9cd6216c8781925f723d9408af92924fc6",
+      "bodyTextPrefix": "thisisummam treasure collection Use the left and right arrow key",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
