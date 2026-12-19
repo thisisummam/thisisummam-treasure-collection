@@ -16,6 +16,10 @@ export const Route = createRootRoute({
         content: "A personal collection of websites and tools. Pick a card and open it.",
       },
       { name: "theme-color", content: "#000000" },
+      {
+        name: "google-site-verification",
+        content: "OCacYcxlHc7iX8scF2an6ntvVR7bTXvA7pG-bhhZ-Ns",
+      },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
