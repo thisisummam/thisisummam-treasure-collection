@@ -529,7 +529,7 @@ export function TreasureCollection() {
             type="button"
             className="nav-btn"
             aria-label="Previous website"
-            onClick={() => go(-1, false)}
+            onClick={() => go(-1)}
             disabled={sites.length < 2}
           >
             <Chevron direction="left" />
@@ -617,7 +617,7 @@ export function TreasureCollection() {
             type="button"
             className="nav-btn"
             aria-label="Next website"
-            onClick={() => go(1, false)}
+            onClick={() => go(1)}
             disabled={sites.length < 2}
           >
             <Chevron direction="right" />
