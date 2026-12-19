@@ -18,7 +18,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#000000" },
       {
         name: "google-site-verification",
-        content: "OCacYcxlHc7iX8scF2an6ntvVR7bTXvA7pG-bhhZ-Ns",
+        content: "QkjjH4sTwbRBvBTy86r3_ffkfwsjVgPaq9Up3mvtIV4",
       },
     ],
     links: [
