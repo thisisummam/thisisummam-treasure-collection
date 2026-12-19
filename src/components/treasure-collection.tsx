@@ -184,7 +184,7 @@ export function TreasureCollection() {
     }
   }, []);
 
- useEffect(() => {
+  useEffect(() => {
     const keys = Object.keys(SOUND_FILES) as SoundKey[];
     for (const key of keys) {
       if (!audioRef.current[key]) {
@@ -235,6 +235,57 @@ export function TreasureCollection() {
     document.addEventListener("click", onGlobalButtonClick, true);
     return () => document.removeEventListener("click", onGlobalButtonClick, true);
   }, [playSound]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadWebsites = async () => {
+      try {
+        const response = await fetch(withBase("data/websites.json"), { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Could not load websites.json (${response.status}).`);
+        }
+        const data: unknown = await response.json();
+        const parsed = parseWebsites(data);
+        if (cancelled) return;
+        setSites(parsed);
+        setSelected(0);
+        setError("");
+        setStatus(parsed.length === 0 ? "empty" : "ready");
+      } catch (err) {
+        if (cancelled) return;
+        setSites([]);
+        setError(err instanceof Error ? err.message : "Could not load websites.json.");
+        setStatus("error");
+      }
+    };
+
+    const loadSocials = async () => {
+      try {
+        const response = await fetch(withBase("data/social-links.json"), { cache: "no-store" });
+        if (!response.ok) {
+          if (!cancelled) setSocialNote("Social links are currently unavailable.");
+          return;
+        }
+        const data: unknown = await response.json();
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          if (!cancelled) setSocialNote("Social links could not be read.");
+          return;
+        }
+        const record = data as Record<string, unknown>;
+        const mapped: SocialLink[] = SOCIAL_ORDER.map((item) => ({
+          ...item,
+          href: safeSocialHref(item.key, record[item.key]),
+        }));
+        if (!cancelled) {
+          setSocials(mapped);
+          setSocialNote("");
+        }
+      } catch {
+        if (!cancelled) setSocialNote("Social links are currently unavailable.");
+      }
+    };
+
     void loadWebsites();
     void loadSocials();
 
@@ -322,7 +373,7 @@ export function TreasureCollection() {
     setOffsets(end);
   }, [selected, sites.length]);
 
-const go = useCallback(
+  const go = useCallback(
     (direction: number, withSwipeSound = true) => {
       const count = countRef.current;
       if (count < 2) return;
