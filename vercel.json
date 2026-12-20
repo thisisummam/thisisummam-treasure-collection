@@ -10,7 +10,10 @@
       "source": "/portofolio",
       "destination": "/portofolio/",
       "permanent": false
-    }
+    },
+    { "source": "/quotesforyou",
+      "destination": "/quotesforyou/",
+      "permanent": false }
   ],
   "rewrites": [
     {
@@ -88,6 +91,8 @@
     {
       "source": "/portofolio/:path+",
       "destination": "https://thisisummam-portofolio.vercel.app/:path+"
-    }
+    },
+    { "source": "/quotesforyou/", "destination": "https://thisisummam-quotesforyou.vercel.app/" },
+    { "source": "/quotesforyou/:path+", "destination": "https://thisisummam-quotesforyou.vercel.app/:path+" }
   ]
 }

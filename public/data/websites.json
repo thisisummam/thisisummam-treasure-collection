@@ -47,5 +47,12 @@
     "description": "Temukan perjalanan, kemampuan, dan karya terbaik saya dalam portofolio berikut. Klik untuk melihat selengkapnya tentang saya.",
     "url": "https://thisisummam.vercel.app/portofolio/",
     "icon": "https://thisisummam-portofolio.vercel.app/favicon.svg"
+  },
+  {
+    "id": "08",
+    "name": "Quotes For You",
+    "description": "Lakukan interaksi dengan amplop yang jatuh dari atas yang selalu mengeluarkan kertas berisi kata-kata random setiap kali kamu buka. Bisa berisi kata-kata motivasi, sindiran, realita, bahkan hal-hal yang tak terduga. Tersedia dalam Bahasa Indonesia dan Inggris",
+    "url": "https://thisisummam.vercel.app/quotesforyou/",
+    "icon": "https://thisisummam-quotesforyou.vercel.app/favicon.svg"
   }
 ]
