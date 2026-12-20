@@ -22,11 +22,13 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
-    ],
+   	 { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png" },
+  	 { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon.png" },
+  	 { rel: "icon", href: "/favicon.ico" },
+ 	 { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+ 	 { rel: "stylesheet", href: appCss },
+  	 { rel: "manifest", href: "/__grok/manifest.webmanifest" },
+	],
   }),
   component: () => (
     <html lang="en" suppressHydrationWarning>
