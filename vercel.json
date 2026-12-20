@@ -92,7 +92,8 @@
       "source": "/portofolio/:path+",
       "destination": "https://thisisummam-portofolio.vercel.app/:path+"
     },
-    { "source": "/quotesforyou/", "destination": "https://thisisummam-quotesforyou.vercel.app/" },
-    { "source": "/quotesforyou/:path+", "destination": "https://thisisummam-quotesforyou.vercel.app/:path+" }
+    { "source": "/quotesforyou", "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/" },
+    { "source": "/quotesforyou/", "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/" },
+    { "source": "/quotesforyou/:path+", "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+" }
   ]
 }
