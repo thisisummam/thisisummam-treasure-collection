@@ -11,9 +11,16 @@
       "destination": "/portofolio/",
       "permanent": false
     },
-    { "source": "/quotesforyou",
+    {
+      "source": "/quotesforyou",
       "destination": "/quotesforyou/",
-      "permanent": false }
+      "permanent": false
+    },
+    {
+      "source": "/funfacts",
+      "destination": "/funfacts/",
+      "permanent": false
+    }
   ],
   "rewrites": [
     {
@@ -92,8 +99,29 @@
       "source": "/portofolio/:path+",
       "destination": "https://thisisummam-portofolio.vercel.app/:path+"
     },
-    { "source": "/quotesforyou", "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/" },
-    { "source": "/quotesforyou/", "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/" },
-    { "source": "/quotesforyou/:path+", "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+" }
+    {
+      "source": "/quotesforyou",
+      "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/"
+    },
+    {
+      "source": "/quotesforyou/",
+      "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/"
+    },
+    {
+      "source": "/quotesforyou/:path+",
+      "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+"
+    },
+    {
+      "source": "/funfacts",
+      "destination": "https://thisisummam-funfacts.vercel.app/funfacts/"
+    },
+    {
+      "source": "/funfacts/",
+      "destination": "https://thisisummam-funfacts.vercel.app/funfacts/"
+    },
+    {
+      "source": "/funfacts/:path+",
+      "destination": "https://thisisummam-funfacts.vercel.app/funfacts/:path+"
+    }
   ]
 }
