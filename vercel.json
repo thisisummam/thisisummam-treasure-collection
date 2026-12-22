@@ -108,6 +108,10 @@
       "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+"
     },
     {
+      "source": "/funfacts",
+      "destination": "https://thisisummam-funfacts.vercel.app/"
+    },
+    {
       "source": "/funfacts/",
       "destination": "https://thisisummam-funfacts.vercel.app/"
     },
