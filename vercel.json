@@ -15,6 +15,21 @@
       "source": "/quotesforyou",
       "destination": "/quotesforyou/",
       "permanent": false
+    },
+    {
+      "source": "/funfacts",
+      "destination": "https://thisisummam-funfacts.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/funfacts/",
+      "destination": "https://thisisummam-funfacts.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/funfacts/:path+",
+      "destination": "https://thisisummam-funfacts.vercel.app/:path+",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -105,18 +120,6 @@
     {
       "source": "/quotesforyou/:path+",
       "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+"
-    },
-    {
-      "source": "/funfacts",
-      "destination": "https://thisisummam-funfacts.vercel.app/"
-    },
-    {
-      "source": "/funfacts/",
-      "destination": "https://thisisummam-funfacts.vercel.app/"
-    },
-    {
-      "source": "/funfacts/:path+",
-      "destination": "https://thisisummam-funfacts.vercel.app/:path+"
     }
   ]
 }
