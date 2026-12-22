@@ -18,17 +18,7 @@
     },
     {
       "source": "/funfacts",
-      "destination": "https://thisisummam-funfacts.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/funfacts/",
-      "destination": "https://thisisummam-funfacts.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/funfacts/:path+",
-      "destination": "https://thisisummam-funfacts.vercel.app/:path+",
+      "destination": "/funfacts/",
       "permanent": false
     }
   ],
