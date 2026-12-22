@@ -108,15 +108,15 @@
     },
     {
       "source": "/funfacts",
-      "destination": "https://thisisummam-funfacts.vercel.app/funfacts/"
+      "destination": "https://thisisummam-funfacts.vercel.app/"
     },
     {
       "source": "/funfacts/",
-      "destination": "https://thisisummam-funfacts.vercel.app/funfacts/"
+      "destination": "https://thisisummam-funfacts.vercel.app/"
     },
     {
       "source": "/funfacts/:path+",
-      "destination": "https://thisisummam-funfacts.vercel.app/funfacts/:path+"
+      "destination": "https://thisisummam-funfacts.vercel.app/:path+"
     }
   ]
 }
