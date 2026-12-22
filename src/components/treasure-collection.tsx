@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { initialOffsets, stepOffsets } from "@/lib/carousel-offsets";
 import { previewPathPrefix } from "@/lib/preview-path-prefix";
 
@@ -153,6 +154,8 @@ export function TreasureCollection() {
   const countRef = useRef(0);
   const audioRef = useRef<Partial<Record<SoundKey, HTMLAudioElement>>>({});
   const appearPlayedRef = useRef(false);
+  const themeTransitionRef = useRef<{ skipTransition: () => void } | null>(null);
+  const themeFallbackTimerRef = useRef<number | null>(null);
 
   countRef.current = sites.length;
 
@@ -472,7 +475,18 @@ export function TreasureCollection() {
     };
   }, [go, status]);
 
-  const applyTheme = (next: boolean) => {
+  useEffect(() => {
+    return () => {
+      if (themeFallbackTimerRef.current !== null) {
+        window.clearTimeout(themeFallbackTimerRef.current);
+      }
+      if (themeTransitionRef.current) {
+        themeTransitionRef.current.skipTransition();
+      }
+    };
+  }, []);
+
+  const commitTheme = useCallback((next: boolean) => {
     document.documentElement.classList.toggle("light", next);
     try {
       localStorage.setItem("thisisummam-theme", next ? "light" : "dark");
@@ -480,7 +494,76 @@ export function TreasureCollection() {
       /* ignore */
     }
     setLight(next);
-  };
+  }, []);
+
+  const applyTheme = useCallback(
+    (next: boolean, originEl?: HTMLElement | null) => {
+      if (next === light) return;
+
+      const root = document.documentElement;
+      const rect = originEl?.getBoundingClientRect();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+      const feather = Math.max(180, Math.min(420, maxRadius * 0.28));
+      const endRadius = maxRadius + feather;
+
+      root.style.setProperty("--theme-x", `${x}px`);
+      root.style.setProperty("--theme-y", `${y}px`);
+      root.style.setProperty("--theme-feather", `${feather}px`);
+      root.style.setProperty("--theme-r-end", `${endRadius}px`);
+
+      const startViewTransition = (
+        document as Document & {
+          startViewTransition?: (callback: () => void) => {
+            ready: Promise<void>;
+            finished: Promise<void>;
+            skipTransition: () => void;
+          };
+        }
+      ).startViewTransition;
+
+      if (motionReduced() || !startViewTransition) {
+        if (!motionReduced()) {
+          root.classList.add("is-theme-fallback");
+          if (themeFallbackTimerRef.current !== null) {
+            window.clearTimeout(themeFallbackTimerRef.current);
+          }
+          themeFallbackTimerRef.current = window.setTimeout(() => {
+            root.classList.remove("is-theme-fallback");
+            themeFallbackTimerRef.current = null;
+          }, 650);
+        }
+        commitTheme(next);
+        return;
+      }
+
+      if (themeTransitionRef.current) {
+        themeTransitionRef.current.skipTransition();
+      }
+
+      root.classList.add("is-theme-transitioning");
+
+      const transition = startViewTransition.call(document, () => {
+        flushSync(() => {
+          commitTheme(next);
+        });
+      });
+
+      themeTransitionRef.current = transition;
+
+      void transition.finished.finally(() => {
+        if (themeTransitionRef.current === transition) {
+          themeTransitionRef.current = null;
+          root.classList.remove("is-theme-transitioning");
+        }
+      });
+    },
+    [light, commitTheme],
+  );
 
   const described = sites[descIndex] ?? sites[selected];
   const describedUrl = described ? safeWebUrl(described.url) : null;
@@ -502,7 +585,7 @@ export function TreasureCollection() {
             className={light ? "theme-btn" : "theme-btn is-active"}
             aria-pressed={!light}
             aria-label="Dark theme"
-            onClick={() => applyTheme(false)}
+            onClick={(e) => applyTheme(false, e.currentTarget)}
           >
             <MoonIcon />
           </button>
@@ -511,7 +594,7 @@ export function TreasureCollection() {
             className={light ? "theme-btn is-active" : "theme-btn"}
             aria-pressed={light}
             aria-label="Light theme"
-            onClick={() => applyTheme(true)}
+            onClick={(e) => applyTheme(true, e.currentTarget)}
           >
             <SunIcon />
           </button>

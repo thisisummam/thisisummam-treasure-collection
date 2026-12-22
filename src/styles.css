@@ -68,6 +68,72 @@ html.light {
   initial-value: 1;
 }
 
+@property --theme-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes theme-radius-expand {
+  from {
+    --theme-radius: 0px;
+  }
+  to {
+    --theme-radius: var(--theme-r-end, 160vmax);
+  }
+}
+
+@keyframes theme-vt-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html.is-theme-transitioning {
+  --theme-radius: 0px;
+  animation: theme-radius-expand 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html.is-theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+  animation: theme-vt-hold 760ms linear forwards;
+  mix-blend-mode: normal;
+}
+
+html.is-theme-transitioning::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-vt-hold 760ms linear forwards;
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--theme-x, 50%) var(--theme-y, 50%),
+    #000 max(0px, calc(var(--theme-radius) - var(--theme-feather, 260px))),
+    transparent var(--theme-radius)
+  );
+  mask-image: radial-gradient(
+    circle at var(--theme-x, 50%) var(--theme-y, 50%),
+    #000 max(0px, calc(var(--theme-radius) - var(--theme-feather, 260px))),
+    transparent var(--theme-radius)
+  );
+}
+
+/* Fallback transisi halus untuk browser tanpa dukungan View Transitions API */
+html.is-theme-fallback body,
+html.is-theme-fallback .card,
+html.is-theme-fallback .theme-switch,
+html.is-theme-fallback .nav-btn,
+html.is-theme-fallback .social-btn,
+html.is-theme-fallback .status-card {
+  transition:
+    background 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 450ms ease,
+    color 450ms ease,
+    box-shadow 550ms ease;
+}
+
 @layer base {
   button:not(:disabled),
   [role="button"]:not(:disabled),
@@ -612,6 +678,10 @@ html.light .description::-webkit-scrollbar-thumb {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.is-theme-transitioning {
+    animation: none;
+  }
+
   .app {
     animation: none;
   }
