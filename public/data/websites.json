@@ -55,11 +55,11 @@
     "url": "https://thisisummam.vercel.app/quotesforyou/",
     "icon": "https://thisisummam-quotesforyou.vercel.app/favicon.svg"
   },
-  {
+{
     "id": "09",
     "name": "Random Fun Facts",
     "description": "Buka buku 3D interaktif yang jatuh dari atas untuk menemukan fakta unik secara acak setiap kali kamu ketuk. Dilengkapi tombol bagikan serta dukungan Bahasa Indonesia dan Inggris.",
-    "url": "https://thisisummam.vercel.app/funfacts/",
+    "url": "https://thisisummam.vercel.app/funfacts",
     "icon": "https://thisisummam-funfacts.vercel.app/favicon.svg"
   }
 ]
