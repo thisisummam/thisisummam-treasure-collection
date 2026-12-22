@@ -161,7 +161,8 @@ export function renderInstallPageHtml(template, { host, url } = {}) {
 }
 
 export function renderWebManifest(hostHeader) {
-  const name = appNameFromHost(hostHeader);
+  const resolved = appNameFromHost(hostHeader);
+  const name = resolved === DEFAULT_APP_NAME ? "thisisummam" : resolved;
   return JSON.stringify(
     {
       name,
@@ -174,9 +175,20 @@ export function renderWebManifest(hostHeader) {
       theme_color: "#000000",
       icons: [
         {
-          src: "/__grok/icon-180.png",
+          src: "/favicon-48x48.png",
+          sizes: "48x48",
+          type: "image/png",
+        },
+        {
+          src: "/apple-touch-icon.png",
           sizes: "180x180",
           type: "image/png",
+        },
+        {
+          src: "/favicon.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any maskable",
         },
       ],
     },
@@ -190,7 +202,7 @@ export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
     // Standalone display comes from the manifest ("display": "standalone");
     // the legacy *-web-app-capable metas it replaces are deliberately absent.
     ["manifest", '<link rel="manifest" href="/__grok/manifest.webmanifest">'],
-    ["apple-touch-icon", '<link rel="apple-touch-icon" href="/__grok/icon-180.png">'],
+    ["apple-touch-icon", '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'],
     [
       "apple-mobile-web-app-title",
       `<meta name="apple-mobile-web-app-title" content="${escapeHtml(appName)}">`,
