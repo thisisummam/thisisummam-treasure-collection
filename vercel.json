@@ -107,17 +107,17 @@
       "source": "/quotesforyou/:path+",
       "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+"
     },
-    {
+{
       "source": "/funfacts",
-      "destination": "https://thisisummam-funfacts.vercel.app/"
+      "destination": "https://thisisummam-funfacts.vercel.app/thisisummam/index.html"
     },
     {
       "source": "/funfacts/",
-      "destination": "https://thisisummam-funfacts.vercel.app/"
+      "destination": "https://thisisummam-funfacts.vercel.app/thisisummam/index.html"
     },
     {
       "source": "/funfacts/:path+",
-      "destination": "https://thisisummam-funfacts.vercel.app/:path+"
+      "destination": "https://thisisummam-funfacts.vercel.app/thisisummam/:path+"
     }
   ]
 }
