@@ -20,6 +20,11 @@
       "source": "/funfacts",
       "destination": "/funfacts/",
       "permanent": false
+    },
+    {
+      "source": "/lonelydrive",
+      "destination": "/lonelydrive/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -107,7 +112,7 @@
       "source": "/quotesforyou/:path+",
       "destination": "https://thisisummam-quotesforyou.vercel.app/quotesforyou/:path+"
     },
-{
+    {
       "source": "/funfacts",
       "destination": "https://thisisummam-funfacts.vercel.app/thisisummam/index.html"
     },
@@ -118,6 +123,14 @@
     {
       "source": "/funfacts/:path+",
       "destination": "https://thisisummam-funfacts.vercel.app/thisisummam/:path+"
+    },
+    {
+      "source": "/lonelydrive/",
+      "destination": "https://thisisummam-lonelydrive.vercel.app/"
+    },
+    {
+      "source": "/lonelydrive/:path+",
+      "destination": "https://thisisummam-lonelydrive.vercel.app/:path+"
     }
   ]
 }

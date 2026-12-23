@@ -55,11 +55,18 @@
     "url": "https://thisisummam.vercel.app/quotesforyou/",
     "icon": "https://thisisummam-quotesforyou.vercel.app/favicon.svg"
   },
-{
+  {
     "id": "09",
     "name": "Random Fun Facts",
     "description": "Buka buku 3D interaktif yang jatuh dari atas untuk menemukan fakta unik secara acak setiap kali kamu ketuk. Dilengkapi tombol bagikan serta dukungan Bahasa Indonesia dan Inggris.",
     "url": "https://thisisummam.vercel.app/funfacts",
     "icon": "https://thisisummam-funfacts.vercel.app/favicon.svg"
+  },
+  {
+    "id": "10",
+    "name": "Lonely Drive",
+    "description": "Perjalanan malam tanpa ujung melintasi kota prosedural dengan mobil wireframe, mode Autodrive, pilihan distrik, cuaca, serta suara lokal yang berjalan 100% offline.",
+    "url": "https://thisisummam.vercel.app/lonelydrive/",
+    "icon": "https://thisisummam-lonelydrive.vercel.app/favicon.svg"
   }
 ]
