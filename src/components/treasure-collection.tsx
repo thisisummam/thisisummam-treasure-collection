@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { initialOffsets, stepOffsets } from "@/lib/carousel-offsets";
-import { previewPathPrefix } from "@/lib/preview-path-prefix";
 
 type Website = {
   id: string;
@@ -47,10 +46,7 @@ function paintCard(el: HTMLElement, offset: number) {
 }
 
 function withBase(path: string): string {
-  const clean = path.replace(/^\//, "");
-  if (typeof window === "undefined") return `/${clean}`;
-  const prefix = previewPathPrefix(window.location.hostname, window.location.pathname) ?? "";
-  return `${prefix}/${clean}`;
+  return `/${path.replace(/^\//, "")}`;
 }
 
 function safeWebUrl(value: string): string | null {
